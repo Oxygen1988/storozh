@@ -17,8 +17,8 @@ kod_bota() {
 
 proverit() {
   if ! server_zhiv; then echo "server"; return; fi
-  local k; k=$(kod_bota)
-  if [[ "$k" =~ ^[234][0-9][0-9]$ ]]; then echo "ok"; else echo "bot:$k"; fi
+  # 15-12: VPN-бот выключен владельцем — проверка вебхука снята, остался только сервер.
+  echo "ok"
 }
 
 tg() {
@@ -66,7 +66,7 @@ izm=0
 if [ "${sejchas%%:*}" != "${bylo%%:*}" ]; then
   dlit=$(( (seychas_t - s_kakih) / 60 ))
   case "$sejchas" in
-    server) tg "🔴 VPN-СЕРВЕР НЕ ОТВЕЧАЕТ ($POPYTOK попытки). Клиенты без VPN. Если пропал интернет на ПК — выключи туннель Dom2." ;;
+    server) tg "🔴 СЕРВЕР (торговля, cycle_bot) НЕ ОТВЕЧАЕТ ($POPYTOK попытки). Если пропал интернет на ПК — выключи туннель Dom2." ;;
     bot:*)  tg "🟠 Сервер жив, но бот VPN не отвечает (HTTP ${sejchas#bot:}). VPN у клиентов работает, оплаты и выдача ключей — нет." ;;
     ok)     tg "🟢 Всё снова работает. Было: $bylo, примерно $dlit мин." ;;
   esac
